@@ -1,0 +1,435 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+/* 10/10 Sleek Open-Canvas Drawer Header & Telemetry */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  container-type: scroll-state;
+  container-name: app-header;
+  background: rgba(13, 12, 20, 0.94);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 14px 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-header__inner {
+  min-width: 0;
+}
+
+@container app-header scroll-state(stuck: top) {
+  .app-header {
+    background: rgba(13, 12, 20, 0.98);
+    border-bottom-color: var(--line2);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+  }
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand__seal {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.brand__text {
+  min-width: 0;
+}
+
+.brand__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.brand__title {
+  margin: 0;
+  font-family: var(--disp);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.brand__version {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--mut);
+}
+
+.brand__subtitle {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--fg2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.status-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-live-pill.is-paused {
+  background: var(--raise);
+  color: var(--fg2);
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--raise);
+  color: var(--fg2);
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.2s var(--spring-snappy), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn--circle,
+.icon-btn--square {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  justify-content: center;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--line2);
+  color: var(--fg);
+}
+
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Open-Canvas Chakra Balance + Gold Summary Pill (Replacing Heavy 2x2 Box Grid) */
+.ext-kpi-hero {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ext-kpi-hero__main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ext-kpi-chakra {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.ext-kpi-chakra__val {
+  font-family: var(--disp);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.ext-kpi-chakra__gem {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.ext-kpi-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ext-kpi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ext-kpi-micro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--raise);
+  color: var(--fg2);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ext-kpi-micro-chip--gold {
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.ext-kpi-micro-chip--acc {
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-weight: 600;
+}
+
+.kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.kpi-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--line2);
+  background: var(--panel2);
+}
+
+.kpi-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.kpi-card__label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+  text-transform: uppercase;
+}
+
+.kpi-card__icon {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.kpi-card__value {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card__value--chakra {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(245, 197, 24, 0.22);
+}
+
+.kpi-card__sub {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.kpi-progress {
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.kpi-progress__bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4d2e, #ff7a45);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kpi-progress__bar {
+    transition: width 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+.kpi-progress__bar--chakra {
+  background: linear-gradient(90deg, #f5c518, #f59e0b);
+}
+
+.kpi-progress__bar--packs {
+  background: linear-gradient(90deg, #3fbf7f, #34d399);
+}
+
+.kpi-progress__bar--listings {
+  background: linear-gradient(90deg, #4dd6ff, #ff6a4d);
+}
+
+.kpi-progress__bar--pity {
+  background: linear-gradient(90deg, #ff4d2e, #b072ff);
+}
+
+.alert-banner {
+  background: rgba(255, 77, 46, 0.1);
+  border: 1px solid rgba(255, 77, 46, 0.35);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.alert-banner[hidden] {
+  display: none;
+}
+
+.alert-banner p {
+  margin: 0;
+  color: var(--fg2);
+}
+
+
+/* Kanji Seal Boxes */
+.tile-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tile-head--sm {
+  align-items: center;
+  gap: 8px;
+}
+
+.kanji-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--raise);
+  border: 1px solid var(--line2);
+  color: var(--fg2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.kanji-box--acc {
+  background: var(--acc-soft);
+  border-color: rgba(255, 77, 46, 0.45);
+  color: var(--acc);
+}
+
+.kanji-box--gold {
+  background: rgba(245, 197, 24, 0.12);
+  border-color: rgba(245, 197, 24, 0.45);
+  color: var(--gold);
+}
+
+.kanji-box--ok {
+  background: rgba(63, 191, 127, 0.12);
+  border-color: rgba(63, 191, 127, 0.45);
+  color: var(--ok);
+}
+
+.kanji-box--cyan {
+  background: rgba(77, 214, 255, 0.12);
+  border-color: rgba(77, 214, 255, 0.45);
+  color: var(--cyan);
+}
+
+.kanji-box--purple {
+  background: rgba(176, 114, 255, 0.12);
+  border-color: rgba(176, 114, 255, 0.45);
+  color: var(--purple);
+}
+
+.kanji-box--green {
+  background: rgba(63, 191, 127, 0.12);
+  border-color: rgba(63, 191, 127, 0.45);
+  color: var(--ok);
+}
+
+.kanji-box--sm {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  border-radius: 6px;
+}

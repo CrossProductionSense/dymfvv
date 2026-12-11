@@ -1,0 +1,241 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import { state, loadSettings } from '../state';
+import { appendJournal } from '../journal';
+import { refreshDashboardSnapshot } from '../snapshot';
+import { executeAutoOpenBoosters } from './live-opening';
+import { executeAutoClaimMissions } from './missions';
+import { executeAutoClaimAdvent } from './advent';
+import { executeAutoRecycle } from './auto-recycle';
+import { executeAutoSell } from './auto-sell';
+import { executeAutoBuy } from './auto-buy';
+import { executeAutoGames } from './games';
+import { loadCardLedger } from '../safety';
+import { isMiniGameRoute, runDomainTask, runSpaPilotTask } from '../operations';
+import { getApiCooldownRemainingMs } from '../api';
+import { getAutoRecycleNetThreshold } from '../../types/settings';
+import type { Rarity } from '../../types/kyara';
+
+export async function runAutomationCycle({ manual = false } = {}): Promise<any> {
+  try {
+    if (state.updatePending) return { ok: false, error: 'Mise à jour en cours. Les nouvelles actions sont suspendues.' };
+    return await navigator.locks.request('kyara-manager-cycle', { ifAvailable: true }, async (lock) => {
+      if (!lock || state.isCycleRunning) {
+        return manual
+          ? { ok: false, error: "Un cycle d'automatisation est déjà en cours." }
+          : { ok: true, skipped: true };
+      }
+      await loadSettings();
+      const { kmLastAutoCycleAt } = await chrome.storage.local.get('kmLastAutoCycleAt');
+      const interval = Math.max(20, Number(state.currentSettings.loopIntervalSec) || 45) * 1000;
+      const isAndroidMobile = Boolean((globalThis as any).__kmAndroidShimReady);
+      const effectiveInterval = isAndroidMobile ? Math.max(15_000, interval - 4_000) : interval;
+      if (!manual && Date.now() - (Number(kmLastAutoCycleAt) || 0) < effectiveInterval) return { ok: true, skipped: true };
+      if (!manual && !state.currentSettings.masterEnabled) return { ok: true, skipped: true };
+      if (!manual && getApiCooldownRemainingMs() > 0) return { ok: true, skipped: true, reason: 'cooldown' };
+      await chrome.storage.local.set({ kmLastAutoCycleAt: Date.now() });
+      return executeCycle(manual);
+    });
+  } catch (err: any) {
+    return { ok: false, error: String(err?.message || err) };
+  }
+}
+
+interface CycleSummary {
+  opened: number;
+  recycledCopies: number;
+  listed: number;
+  bought: number;
+  repriced: number;
+  playedGames?: number;
+}
+
+async function settle<T>(run: () => Promise<T>): Promise<PromiseSettledResult<T>> {
+  try {
+    return { status: 'fulfilled', value: await run() };
+  } catch (reason) {
+    return { status: 'rejected', reason };
+  }
+}
+
+/** A custom recycle threshold takes priority over listing, even when the recycle request fails. */
+async function runMarketStage(dashboard: any, summary: CycleSummary): Promise<boolean> {
+  const settings = state.currentSettings;
+  const { autoRecycleEnabled, autoSellEnabled, multiAccountSafeMode } = settings;
+  const book = await loadCardLedger();
+  const hasThreshold = settings.autoRecycleRarities.some((rarity) => getAutoRecycleNetThreshold(settings, rarity as Rarity) > 0);
+  const protectedFromSale = hasThreshold ? new Set<number>() : undefined;
+  const sequential = Boolean(hasThreshold || multiAccountSafeMode || (globalThis as any).__kmAndroidShimReady);
+  const runRecycle = () => (autoRecycleEnabled ? executeAutoRecycle(dashboard, book, protectedFromSale) : Promise.resolve(null));
+  const runSell = () => (autoSellEnabled ? executeAutoSell(dashboard, book, { protectedFromSale }) : Promise.resolve(null));
+  const [recycled, sold] = sequential
+    ? [await settle(runRecycle), await settle(runSell)]
+    : await Promise.allSettled([runRecycle(), runSell()]);
+  if (recycled.status === 'rejected') await appendJournal('error', `Recyclage auto interrompu : ${recycled.reason?.message || recycled.reason}`);
+  if (sold.status === 'rejected') await appendJournal('error', `Vente auto interrompue : ${sold.reason?.message || sold.reason}`);
+  if (recycled.status === 'fulfilled' && recycled.value) summary.recycledCopies += recycled.value.recycledCopies;
+  if (sold.status === 'fulfilled' && sold.value) {
+    summary.listed += sold.value.listedCount;
+    summary.repriced += sold.value.repriced;
+    summary.recycledCopies += sold.value.recycledCopies;
+  }
+  return summary.recycledCopies > 0 || summary.listed > 0 || summary.repriced > 0;
+}
+
+async function executeCycle(manual: boolean): Promise<any> {
+  if (state.isCycleRunning) {
+    return { ok: false, error: "Un cycle d'automatisation est déjà en cours." };
+  }
+  state.isCycleRunning = true;
+  state.abortWhenMasterOff = !manual;
+  try {
+    await loadSettings();
+    if (!manual && !state.currentSettings.masterEnabled) {
+      return { ok: true, skipped: true };
+    }
+
+    let dashboard = await refreshDashboardSnapshot({ forcePrices: false, scanMarketDeals: false });
+    if (!dashboard.authenticated) {
+      return { ok: false, error: dashboard.error };
+    }
+    if ((globalThis as any).__kmAndroidShimReady) {
+      const { kmAndroidSessionPausedAt } = await chrome.storage.local.get('kmAndroidSessionPausedAt');
+      if (Number(kmAndroidSessionPausedAt) > 0) {
+        return { ok: true, skipped: true, reason: 'session_sign_in_required' };
+      }
+    }
+
+    const summary: CycleSummary = { opened: 0, recycledCopies: 0, listed: 0, bought: 0, repriced: 0 };
+    const canContinue = () => manual || state.currentSettings.masterEnabled;
+    const settings = state.currentSettings;
+
+    // Stage 1: Boosters & Missions run in parallel FIRST
+    let dirty = false;
+    const blockLiveBoosterNav = state.isGamesRunning || isMiniGameRoute();
+    const openingTasks: Array<{ label: string; run: Promise<void> }> = [];
+    if (canContinue() && settings.autoBoosterEnabled) {
+      openingTasks.push({
+        label: 'Ouverture des boosters',
+        run: (blockLiveBoosterNav
+          ? executeAutoOpenBoosters(dashboard, { backgroundOnly: true })
+          : executeAutoOpenBoosters(dashboard)
+        ).then((res) => {
+          summary.opened = res.openedCount;
+          dirty ||= res.openedCount > 0;
+        })
+      });
+    }
+    if (canContinue() && settings.autoClaimMissionsEnabled) {
+      openingTasks.push({
+        label: 'Récompenses de missions',
+        run: executeAutoClaimMissions(dashboard).then((res) => {
+          dirty ||= res.claimed;
+        })
+      });
+    }
+    if (canContinue() && settings.autoClaimAdventEnabled !== false) {
+      openingTasks.push({
+        label: "Calendrier de l'Avent",
+        run: executeAutoClaimAdvent().then((res) => {
+          dirty ||= res.claimedCount > 0;
+        })
+      });
+    }
+    if (openingTasks.length > 0) {
+      const outcomes = await Promise.allSettled(openingTasks.map((task) => task.run));
+      for (const [index, outcome] of outcomes.entries()) {
+        if (outcome.status === 'rejected') {
+          await appendJournal('error', `${openingTasks[index].label} : ${outcome.reason?.message || outcome.reason}`);
+        }
+      }
+    }
+
+    // If boosters were opened, refresh dashboard snapshot so newly pulled duplicates
+    // are immediately available for recycling or selling in the same cycle!
+    if (summary.opened > 0) {
+      dashboard = await refreshDashboardSnapshot({ forcePrices: false });
+      dirty = false;
+    }
+
+    // Stage 2: Market stage (Recycle & Sell)
+    if (canContinue() && (settings.autoRecycleEnabled || settings.autoSellEnabled)) {
+      try {
+        const changed = await runMarketStage(dashboard, summary);
+        dirty ||= changed;
+      } catch (err: any) {
+        await appendJournal('error', `Recyclage et vente : ${err?.message || err}`);
+      }
+    }
+
+    // Stage 3: Buying stage
+    const buyEnabled = Boolean(
+      settings.autoBuyFlipEnabled ||
+      settings.autoMarketEnabled ||
+      settings.autoBuyMissingEnabled ||
+      settings.wishlistAutoBuyEnabled ||
+      settings.renaissanceFocusEnabled
+    );
+    if (canContinue() && buyEnabled) {
+      // Buying spends Chakra, so it starts from the balance left by the previous tasks.
+      if (dirty) {
+        dashboard = await refreshDashboardSnapshot({ forcePrices: false });
+        dirty = false;
+      }
+      try {
+        const buyRes = await navigator.locks.request(
+          'kyara-manager-domain-market-buy',
+          { ifAvailable: !manual },
+          async (lock) => {
+            if (!lock) return { boughtCount: 0, dealsFound: 0 };
+            return executeAutoBuy(dashboard, { manual });
+          }
+        );
+        summary.bought = buyRes.boughtCount;
+        dirty = summary.bought > 0;
+      } catch (err: any) {
+        await appendJournal('error', `Achats auto : ${err.message}`);
+      }
+    }
+
+    // Stage 4: Game Room Farming (Main du Jour + solo ticket grind)
+    const skipAutoGamesForActiveSession = !manual && (state.isGamesRunning || isMiniGameRoute());
+    const delegateAutoGamesToWorkerTab = !manual && settings.autoGamesDedicatedTab !== false;
+    if (
+      !skipAutoGamesForActiveSession &&
+      !delegateAutoGamesToWorkerTab &&
+      canContinue() &&
+      settings.autoGamesEnabled &&
+      dashboard?.arcade?.enabled &&
+      !dashboard.arcade.blocked &&
+      ((dashboard.arcade.today ?? 0) < (dashboard.arcade.dayCap ?? 60)) &&
+      ((dashboard.arcade.week ?? 0) < (dashboard.arcade.weekCap ?? 300))
+    ) {
+      try {
+        const gameRes = await runDomainTask('games', () =>
+          runSpaPilotTask('games', async () => {
+            state.isGamesRunning = true;
+            try {
+              return await executeAutoGames(dashboard, { manual: false });
+            } finally {
+              state.isGamesRunning = false;
+            }
+          })
+        );
+        if ((gameRes?.playedGames ?? 0) > 0) {
+          summary.playedGames = gameRes.playedGames;
+          dirty = true;
+        }
+      } catch (err: any) {
+        await appendJournal('error', `Salle de Jeux auto : ${err.message}`);
+      }
+    }
+
+    if (dirty) dashboard = await refreshDashboardSnapshot({ forcePrices: false });
+    return { ok: true, summary, dashboard };
+  } catch (err: any) {
+    await appendJournal('error', `Erreur cycle auto : ${err.message}`);
+    return { ok: false, error: String(err?.message || err) };
+  } finally {
+    state.abortWhenMasterOff = false;
+    state.isCycleRunning = false;
+  }
+}

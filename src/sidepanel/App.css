@@ -1,0 +1,21 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+/* Kyara Manager — Modular Side Panel Styles */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/header-kpis.css';
+@import './styles/navigation.css';
+@import './styles/components.css';
+@import './styles/tables.css';
+@import './styles/cards.css';
+@import './styles/pedagogy.css';
+@import './styles/wishlist.css';
+@import './styles/autopilot.css';
+@import './styles/best-pulls.css';
+@import './styles/journal.css';
+@import './styles/market-pro.css';
+@import './styles/desktop-promo.css';
+@import './styles/fullscreen.css';
+@import './styles/drawer.css';
+@import './styles/release-notes.css';
+
+@import '../ui/material-controls.css';

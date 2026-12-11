@@ -1,0 +1,239 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+/* Kyara Manager Desktop — 10/10 Kyara Nocturne & Albâtre Clair Design Tokens */
+:root,
+:root[data-theme="kyara"] {
+  color-scheme: dark;
+
+  /* 1. Kyara Nocturne Translucent Surfaces & Deep Canvas */
+  --bg: #090910;
+  --bg2: #0e0d15;
+  --d-rail: rgba(14, 13, 21, 0.90);
+  --d-surface: rgba(19, 18, 28, 0.84);
+  --d-glass: rgba(14, 13, 21, 0.84);
+  --d-glass-rim: rgba(255, 255, 255, 0.08);
+  --d-ring-track: rgba(255, 255, 255, 0.09);
+  --panel: #13121c;
+  --panel2: #191824;
+  --raise: rgba(255, 255, 255, 0.055);
+  --raise-hi: rgba(255, 255, 255, 0.10);
+
+  /* 2. Warm Hairlines & Specular Rim */
+  --line: rgba(244, 236, 232, 0.11);
+  --line2: rgba(244, 236, 232, 0.20);
+  --line3: rgba(244, 236, 232, 0.30);
+  --rim-top: rgba(255, 255, 255, 0.08);
+
+  /* 3. Warm Ivory Ink Hierarchy */
+  --fg: #f5f3f0;
+  --fg3: #dedae6;
+  --fg2: #b5b0be;
+  --mut: #7d7888;
+  --dim: #656070;
+
+  /* 4. Kyara Vermilion, Chakra Gold & Jade Mint Accents */
+  --acc: #ff5b3d;
+  --d-primary-solid: #ff4d2e;
+  --acc2: #ff7a66;
+  --acc-btn: #ff4d2e;
+  --acc-btn-hover: #ff6042;
+  --acc-btn-active: #dc3321;
+  --acc-soft: rgba(255, 77, 46, 0.15);
+  --acc-line: rgba(255, 77, 46, 0.44);
+
+  --gold: #f5c518;
+  --gold-soft: rgba(245, 197, 24, 0.15);
+  --gold-line: rgba(245, 197, 24, 0.42);
+
+  --ok: #3fbf7f;
+  --ok-soft: rgba(63, 191, 127, 0.14);
+  --ok-line: rgba(63, 191, 127, 0.38);
+  --ok-ink: #3fbf7f;
+
+  --cyan: #4dd6ff;
+  --cyan-soft: rgba(77, 214, 255, 0.13);
+  --cyan-line: rgba(77, 214, 255, 0.38);
+
+  --warn: #ffaa2b;
+  --warn-soft: rgba(255, 170, 43, 0.14);
+  --warn-line: rgba(255, 170, 43, 0.40);
+  --warn-ink: #f6c478;
+
+  --danger: #ff3b5c;
+  --danger-soft: rgba(255, 59, 92, 0.14);
+  --danger-line: rgba(255, 59, 92, 0.40);
+
+  --purple: #b072ff;
+  --purple-soft: rgba(176, 114, 255, 0.15);
+  --purple-line: rgba(176, 114, 255, 0.40);
+
+  /* 5. Kyara Rarity Gems */
+  --rarity-C: #8c899c;
+  --rarity-U: #3fbf7f;
+  --rarity-R: #4d9bff;
+  --rarity-E: #b072ff;
+  --rarity-L: #f5c518;
+  --rarity-M: #ff4d2e;
+
+  /* 6. Expressive Display + Crisp Collector Typography */
+  --disp: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+  --body: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* 7. Generous Modern Radii & Elevated Glass Shadows */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+
+  --shadow-card: 0 18px 44px -22px rgba(4, 3, 10, 0.85), inset 0 1px 0 var(--rim-top);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.86), 0 0 0 1px var(--line2), inset 0 1px 0 var(--rim-top);
+  --shadow-drawer: -14px 0 42px rgba(0, 0, 0, 0.78);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-snappy: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --focus-ring: #4dd6ff;
+
+  /* Aliases */
+  --surface: var(--panel);
+  --surface-2: var(--panel2);
+  --border: var(--line);
+  --text: var(--fg);
+  --muted: var(--mut);
+  --green: var(--ok);
+}
+
+:root[data-theme="alabaster"] {
+  color-scheme: light;
+
+  --bg: #faf8f6;
+  --bg2: #f4f1ee;
+  --d-rail: rgba(253, 251, 249, 0.94);
+  --d-surface: rgba(255, 255, 255, 0.92);
+  --d-glass: rgba(255, 255, 255, 0.88);
+  --d-glass-rim: rgba(255, 255, 255, 0.96);
+  --d-ring-track: rgba(22, 19, 28, 0.09);
+  --panel: #ffffff;
+  --panel2: #f4f1ee;
+  --raise: rgba(22, 19, 28, 0.05);
+  --raise-hi: rgba(22, 19, 28, 0.09);
+
+  --line: rgba(22, 19, 28, 0.09);
+  --line2: rgba(22, 19, 28, 0.18);
+  --line3: rgba(22, 19, 28, 0.28);
+  --rim-top: rgba(255, 255, 255, 0.95);
+
+  --fg: #16131c;
+  --fg3: #2a2533;
+  --fg2: #5d5666;
+  --mut: #847d8e;
+  --dim: #9e97a8;
+
+  --acc: #e53e22;
+  --d-primary-solid: #e53e22;
+  --acc2: #c93319;
+  --acc-btn: #e53e22;
+  --acc-btn-hover: #ff4d2e;
+  --acc-btn-active: #c22e16;
+  --acc-soft: rgba(229, 62, 34, 0.12);
+  --acc-line: rgba(229, 62, 34, 0.36);
+
+  --gold: #c48800;
+  --gold-soft: rgba(196, 136, 0, 0.13);
+  --gold-line: rgba(196, 136, 0, 0.35);
+
+  --ok: #169c62;
+  --ok-soft: rgba(22, 156, 98, 0.12);
+  --ok-line: rgba(22, 156, 98, 0.35);
+  --ok-ink: #169c62;
+
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.11);
+  --cyan-line: rgba(2, 132, 199, 0.32);
+
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --warn-line: rgba(217, 119, 6, 0.34);
+  --warn-ink: #b45309;
+
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.11);
+  --danger-line: rgba(225, 29, 72, 0.32);
+
+  --purple: #7c3aed;
+  --purple-soft: rgba(124, 58, 237, 0.11);
+  --purple-line: rgba(124, 58, 237, 0.32);
+
+  --shadow-card: 0 18px 44px -24px rgba(22, 19, 28, 0.14), inset 0 1px 0 var(--rim-top);
+  --shadow-modal: 0 28px 72px rgba(22, 19, 28, 0.22), 0 0 0 1px var(--line2);
+  --shadow-drawer: -14px 0 42px rgba(22, 19, 28, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+:where(button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.mono-num,
+.kpi-card__value,
+.stat-col__val,
+.pity-readout,
+.acc-item__meta,
+.collection-row__badge,
+.collection-row__meta,
+.pull-card__sub,
+.journal-row__time,
+.topbar__badge,
+.pill,
+.owner-chip,
+.update-progress-meta {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rail__list,
+.silent-scroll,
+.pulls-grid,
+.journal-list,
+.collections-list,
+.collection-detail,
+.discord-modal {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+.silent-scroll, .collections-list, .collection-detail { scrollbar-gutter: stable; }
+
+.rail__list::-webkit-scrollbar,
+.silent-scroll::-webkit-scrollbar,
+.pulls-grid::-webkit-scrollbar,
+.journal-list::-webkit-scrollbar,
+.collections-list::-webkit-scrollbar,
+.collection-detail::-webkit-scrollbar,
+.discord-modal::-webkit-scrollbar { width: 6px; height: 6px; }
+.rail__list::-webkit-scrollbar-thumb,
+.silent-scroll::-webkit-scrollbar-thumb,
+.pulls-grid::-webkit-scrollbar-thumb,
+.journal-list::-webkit-scrollbar-thumb,
+.collections-list::-webkit-scrollbar-thumb,
+.collection-detail::-webkit-scrollbar-thumb,
+.discord-modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+}

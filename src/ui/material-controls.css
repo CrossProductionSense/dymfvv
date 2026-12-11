@@ -1,0 +1,258 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+/* Control shapes & Material 3 Expressive motion shared by Chrome Extension and Desktop,
+   preserving 100% of Kyara's existing backgrounds, colors, and themes. */
+:root {
+  --m3-spring-spatial: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --m3-spring-effects: cubic-bezier(0.22, 1, 0.36, 1);
+  --kyara-indeterminate-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 C4 4 2 1.5 6 1.5 S8 4 12 4 S14 6.5 18 6.5 S20 4 24 4' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --kyara-active-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 C3 2 6 2 9 5 C12 8 15 8 18 5 C20 3 22 3 24 5 L24 10 L0 10 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* 1. M3 Expressive Pill Buttons (Morph to Rounded-Square on Press) */
+:is(.btn, .drawer-run, .bento-cta-tonal) {
+  border-radius: 999px;
+}
+
+:is(.btn, .drawer-run, .bento-cta-tonal):active:not(:disabled) {
+  border-radius: 10px;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn, .drawer-run, .bento-cta-tonal) {
+    transition-property: background-color, border-color, color, box-shadow, transform, scale, border-radius;
+    transition-duration: 240ms;
+    transition-timing-function: var(--m3-spring-spatial);
+  }
+}
+
+/* 2. M3 Expressive Connected Button Groups (Pill unselected <-> Rounded-Square selected) */
+:is(.drawer-segmented button, .kyara-segmented__pill, .seg-btn, .presets-bar__pill, .view-toggle__btn, .chip-filter) {
+  border-radius: 999px;
+}
+
+:is(.drawer-segmented button[aria-pressed='true'],
+    .kyara-segmented__pill.is-active,
+    .seg-btn[class*='is-active'],
+    .presets-bar__pill.is-active,
+    .view-toggle__btn.is-active,
+    .chip-filter.is-active) {
+  border-radius: 10px;
+}
+
+.topbar-tab {
+  border-radius: 999px;
+}
+.topbar-tab.is-active {
+  border-radius: 12px;
+}
+
+.tab-btn {
+  border-radius: 999px;
+}
+.tab-btn.is-active {
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.topbar-tab, .tab-btn, .drawer-segmented button, .kyara-segmented__pill,
+      .seg-btn, .presets-bar__pill, .view-toggle__btn, .chip-filter) {
+    transition:
+      background-color 200ms var(--m3-spring-effects),
+      border-color 200ms var(--m3-spring-effects),
+      color 180ms ease,
+      box-shadow 220ms var(--m3-spring-effects),
+      border-radius 280ms var(--m3-spring-spatial),
+      transform 240ms var(--m3-spring-spatial);
+  }
+
+  :is(.topbar-tab, .tab-btn, .drawer-segmented button, .kyara-segmented__pill,
+      .seg-btn, .presets-bar__pill, .view-toggle__btn, .chip-filter):active:not(:disabled) {
+    border-radius: 8px;
+    transform: scale(0.95);
+  }
+}
+
+/* 3. M3 Expressive Linear Progress Bars (Calm at rest, Wavy when progressing!) */
+:is(.kpi-progress, .booster-progress-track, .ren-progress-track, .series-progress-track,
+    .bento-progress-track, .collection-bar, .pity-bar, .update-progress-track) {
+  --kyara-rail: rgba(255, 255, 255, 0.09);
+  --kyara-rail-gap: 4px;
+  --kyara-rail-stop: var(--acc);
+  --kyara-rail-dot: 3px;
+  display: flex;
+  gap: var(--kyara-rail-gap);
+  position: relative;
+  background: transparent;
+}
+
+:root[data-theme="alabaster"] :is(.kpi-progress, .booster-progress-track, .ren-progress-track,
+    .series-progress-track, .bento-progress-track, .collection-bar, .pity-bar, .update-progress-track) {
+  --kyara-rail: rgba(22, 19, 28, 0.10);
+}
+
+:is(.bento-progress-track, .update-progress-track) {
+  --kyara-rail-dot: 4px;
+}
+
+.bento-progress-track { --kyara-rail: var(--d-ring-track); --kyara-rail-stop: var(--gold); }
+.collection-bar { --kyara-rail: var(--raise); --kyara-rail-stop: var(--ok); }
+.booster-progress-track { --kyara-rail-stop: var(--gold); }
+.series-progress-track { --kyara-rail-stop: var(--cyan); }
+.ren-progress-track { --kyara-rail-stop: var(--ren-color); }
+.update-progress-track { --kyara-rail: var(--bg2); border: 0; }
+
+.pity-bar {
+  --kyara-rail: var(--raise);
+  --kyara-rail-stop: #b57bff;
+  gap: 0;
+}
+
+.kpi-progress:has(.kpi-progress__bar--chakra) { --kyara-rail-stop: #f5c518; }
+.kpi-progress:has(.kpi-progress__bar--packs) { --kyara-rail-stop: #3fbf7f; }
+.kpi-progress:has(.kpi-progress__bar--listings) { --kyara-rail-stop: #4dd6ff; }
+.kpi-progress:has(.kpi-progress__bar--pity) { --kyara-rail-stop: #b072ff; }
+
+:is(.kpi-progress, .booster-progress-track, .ren-progress-track, .series-progress-track,
+    .bento-progress-track, .collection-bar, .pity-bar, .update-progress-track)::after {
+  content: '';
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle closest-side, var(--kyara-rail-stop) 80%, transparent)
+    right 1px center / var(--kyara-rail-dot) var(--kyara-rail-dot) no-repeat,
+    var(--kyara-rail);
+}
+
+:is(.kpi-progress__bar, .booster-progress-bar, .ren-progress-fill, .series-progress-fill,
+    .bento-progress-fill, .collection-bar__primary, .collection-bar__bonus,
+    .pity-bar__fill, .update-progress-fill) {
+  flex: none;
+  border-radius: 999px;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kpi-progress__bar, .booster-progress-bar, .ren-progress-fill, .series-progress-fill,
+      .bento-progress-fill, .collection-bar__primary, .collection-bar__bonus,
+      .update-progress-fill) {
+    transition: width 460ms var(--m3-spring-spatial);
+  }
+}
+
+:is(.kpi-progress__bar, .booster-progress-bar, .ren-progress-fill, .series-progress-fill,
+    .bento-progress-fill, .collection-bar__primary, .collection-bar__bonus,
+    .update-progress-fill):is([style="width: 0%;"], [style="width: 0%"]) {
+  display: none;
+}
+
+.pity-bar__fill {
+  inline-size: calc(100% * var(--pity-scale, 0));
+  margin-inline-end: min(var(--kyara-rail-gap), calc(100px * var(--pity-scale, 0)));
+  transform: none;
+  transition: inline-size 480ms var(--m3-spring-spatial);
+}
+
+@keyframes kyara-wave-flow {
+  from { mask-position: 0 center; }
+  to { mask-position: 24px center; }
+}
+
+/* M3 Expressive active wave triggered ONLY while value changes or cycle runs */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kpi-progress, .bento-progress-track, .pity-bar, .update-progress-track).is-progressing > :is(.kpi-progress__bar, .bento-progress-fill, .pity-bar__fill, .update-progress-fill) {
+    mask: var(--kyara-indeterminate-wave) 0 center / 24px 100% repeat-x;
+    animation: kyara-wave-flow 0.72s linear infinite;
+  }
+
+  .bento-ring-value {
+    transition: stroke-dashoffset 520ms var(--m3-spring-spatial);
+  }
+
+  .bento-ring-wrap.is-progressing .bento-ring-svg {
+    animation: kyara-ring-pulse 760ms var(--m3-spring-spatial);
+  }
+}
+
+@keyframes kyara-ring-pulse {
+  0% { transform: rotate(-90deg) scale(1); }
+  45% { transform: rotate(-84deg) scale(1.06); filter: drop-shadow(0 0 8px rgba(245, 197, 24, 0.45)); }
+  100% { transform: rotate(-90deg) scale(1); }
+}
+
+.update-progress-track.is-indeterminate > .update-progress-fill {
+  position: absolute;
+  inset-inline-start: 0;
+  max-inline-size: 36%;
+  mask: var(--kyara-indeterminate-wave) 0 center / 24px 100% repeat-x;
+  animation: kyara-progress-travel 1.45s ease-in-out infinite;
+}
+
+@keyframes kyara-progress-travel {
+  from { inset-inline-start: -36%; }
+  to { inset-inline-start: 100%; }
+}
+
+.km-update-progress:indeterminate::-webkit-progress-value {
+  mask: var(--kyara-indeterminate-wave) 0 center / 24px 100% repeat-x;
+}
+
+.km-update-progress:indeterminate::-moz-progress-bar {
+  mask: var(--kyara-indeterminate-wave) 0 center / 24px 100% repeat-x;
+}
+
+/* 4. M3 Expressive Directional Tab & Screen Transitions */
+@keyframes m3-panel-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes m3-panel-backward {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .km-panel-enter[data-tab-dir="forward"],
+  .tab-panel.is-active[data-tab-dir="forward"] {
+    animation: m3-panel-forward 320ms var(--m3-spring-effects) both;
+  }
+
+  .km-panel-enter[data-tab-dir="backward"],
+  .tab-panel.is-active[data-tab-dir="backward"] {
+    animation: m3-panel-backward 320ms var(--m3-spring-effects) both;
+  }
+}
+
+:root.km-window-hidden * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pity-bar__fill,
+  .bento-ring-value {
+    transition: none;
+  }
+  .is-progressing > *,
+  .bento-ring-wrap.is-progressing .bento-ring-svg,
+  .update-progress-track.is-indeterminate > .update-progress-fill,
+  .km-panel-enter,
+  .tab-panel.is-active {
+    animation: none !important;
+  }
+  .km-update-progress:indeterminate::-webkit-progress-value { animation: none; }
+  .km-update-progress:indeterminate::-moz-progress-bar { animation: none; }
+}

@@ -1,0 +1,548 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+/* Kyara Manager — In-page Floating HUD & Kyara DOM Enhancements (Obsidian & Vermilion Theme) */
+#km-floating-hud.km-hud {
+  all: initial;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483640;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(24, 22, 31, 0.96), rgba(15, 14, 20, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px rgba(0, 0, 0, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #edeae4;
+  font-family: "Zen Kaku Gothic New", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  line-height: 1.25;
+  max-width: calc(100vw - 32px);
+  user-select: none;
+  box-sizing: border-box;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    display 0.2s ease-out,
+    opacity 0.2s ease-out,
+    translate 0.2s ease-out,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  #km-floating-hud.km-hud {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+#km-floating-hud *,
+#km-floating-hud *::before,
+#km-floating-hud *::after,
+#km-update-toast *,
+#km-update-toast *::before,
+#km-update-toast *::after {
+  box-sizing: border-box;
+}
+
+#km-floating-hud.km-hud:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 77, 46, 0.18);
+}
+
+/* Collapsed State: pure floating Japanese seal only — hides info, sep, actions, and all non-seal children */
+#km-floating-hud.km-hud.is-collapsed {
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#km-floating-hud.km-hud.is-collapsed > :not(.km-hud__seal) {
+  display: none !important;
+}
+
+.km-hud__seal {
+  position: relative;
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1d1b27, #13121a);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #b4afbe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#km-floating-hud.km-hud.is-collapsed .km-hud__seal {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 26px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.km-hud__seal:hover {
+  border-color: #ff4d2e;
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.km-hud__seal:focus-visible {
+  outline: 2px solid #ff4d2e;
+  outline-offset: 2px;
+}
+
+.km-hud__seal.is-on {
+  background: linear-gradient(145deg, rgba(63, 191, 127, 0.22), rgba(20, 42, 34, 0.92));
+  border-color: rgba(63, 191, 127, 0.65);
+  color: #4ee094;
+  box-shadow:
+    inset 0 1px 0 rgba(120, 255, 190, 0.18),
+    0 0 14px rgba(63, 191, 127, 0.36);
+}
+
+.km-hud__seal.has-update::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ff4d2e;
+  border: 2px solid #13121a;
+  box-shadow: 0 0 8px rgba(255, 77, 46, 0.8);
+}
+
+.km-hud__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 2px;
+}
+
+.km-hud__title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.km-hud__title {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #f3f0ea;
+}
+
+.km-hud__status-pill {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9d98a5;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.km-hud__status-pill.is-on {
+  background: rgba(63, 191, 127, 0.16);
+  color: #4ee094;
+  border-color: rgba(63, 191, 127, 0.45);
+}
+
+.km-hud__meta {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  color: #c4bfcc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+.km-hud__sep {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  flex-shrink: 0;
+}
+
+.km-hud__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.km-hud__btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #edeae4;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.km-hud__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.km-hud__btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.km-hud__btn:focus-visible {
+  outline: 2px solid #ff4d2e;
+  outline-offset: 2px;
+}
+
+.km-hud__btn--toggle.is-on {
+  background: rgba(63, 191, 127, 0.16);
+  border-color: rgba(63, 191, 127, 0.52);
+  color: #4ee094;
+}
+
+.km-hud__btn--primary {
+  background: linear-gradient(135deg, #ff4d2e, #ff6a4d);
+  border-color: #ff6a4d;
+  color: #0e0d12;
+  font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+  font-weight: 800;
+  padding: 0 11px;
+  box-shadow: 0 3px 10px rgba(255, 77, 46, 0.34);
+}
+
+.km-hud__btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff5e40, #ff7c61);
+  border-color: #ff856d;
+}
+
+.km-hud__btn--icon {
+  width: 28px;
+  padding: 0;
+  font-size: 13px;
+  color: #9d98a5;
+}
+
+.km-hud__btn--icon:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+/* Kyara-Native Non-Blocking Corner Update Pill */
+#km-update-toast.km-update-toast {
+  all: initial;
+  position: fixed;
+  left: 16px;
+  bottom: 68px;
+  z-index: 2147483641;
+  width: auto;
+  max-width: min(340px, calc(100vw - 32px));
+  pointer-events: auto;
+  color: #edeae4;
+  font-family: "Zen Kaku Gothic New", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  opacity: 1;
+  transition: display 0.22s ease-out, opacity 0.22s ease-out;
+  transition-behavior: allow-discrete;
+}
+@starting-style {
+  #km-update-toast.km-update-toast { opacity: 0; }
+}
+#km-update-toast[hidden] { display: none !important; opacity: 0; }
+.km-update-toast__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(28, 22, 30, 0.98), #0e0e14 68%);
+  border: 1px solid rgba(255, 77, 46, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 197, 24, 0.18);
+  translate: 0 0;
+  transition: translate 0.22s ease-out, opacity 0.22s ease-out;
+}
+.km-update-toast__seal-wrap { display: flex; align-items: center; gap: 8px; }
+.km-update-toast__seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 77, 46, 0.16);
+  border: 1px solid rgba(245, 197, 24, 0.52);
+  color: #ff6a4d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.km-update-toast__version {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 197, 24, 0.12);
+  border: 1px solid rgba(245, 197, 24, 0.45);
+  color: #f5c518;
+}
+.km-update-toast__copy { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.km-update-toast__title { margin: 0; font-family: "Unbounded", system-ui, sans-serif; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: #ffffff; }
+.km-update-toast__desc { margin: 0; font-size: 11px; color: #c4bfcc; line-height: 1.4; }
+.km-update-toast__progress {
+  appearance: none;
+  border: 0 solid;
+  margin: 0;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  overflow: clip;
+  container-type: inline-size;
+  background: rgba(255, 255, 255, 0.08);
+  --km-toast-progress-dur: 1.25s;
+}
+.km-update-toast__progress::-webkit-progress-bar { background: transparent; }
+.km-update-toast__progress::-webkit-progress-value { background: linear-gradient(90deg, #ff4d2e, #f5c518); border-radius: 999px; }
+.km-update-toast__progress::-moz-progress-bar { background: linear-gradient(90deg, #ff4d2e, #f5c518); border-radius: 999px; }
+.km-update-toast__progress:indeterminate::-webkit-progress-value { animation: km-toast-progress var(--km-toast-progress-dur) infinite ease-in-out; }
+.km-update-toast__progress:indeterminate::-moz-progress-bar { animation: km-toast-progress var(--km-toast-progress-dur) infinite ease-in-out; }
+@keyframes km-toast-progress {
+  from, to { inline-size: 38%; margin-right: auto; }
+  from { translate: -100%; }
+  to { translate: 100cqi; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #km-update-toast:is([data-status="waiting"], [data-status="installing"]) .km-update-toast__seal {
+    animation: km-toast-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes km-toast-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.km-update-toast__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+
+/* Non-intrusive inline badges injected on kyara.games */
+.km-inpage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+  vertical-align: middle;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 19, 26, 0.9);
+  color: #d6d1df;
+}
+
+.km-inpage-badge--wish {
+  background: rgba(245, 197, 24, 0.16);
+  border-color: rgba(245, 197, 24, 0.55);
+  color: #f5c518;
+}
+
+.km-inpage-badge--missing {
+  background: rgba(255, 77, 46, 0.16);
+  border-color: rgba(255, 77, 46, 0.5);
+  color: #ff7a5c;
+}
+
+.km-inpage-badge--owned {
+  background: rgba(63, 191, 127, 0.14);
+  border-color: rgba(63, 191, 127, 0.45);
+  color: #4ee094;
+}
+
+/* In-page Kyara Push / Floating Right Drawer */
+html.km-drawer-pushed {
+  width: calc(100vw - 422px) !important;
+  max-width: calc(100vw - 422px) !important;
+  overflow-x: hidden !important;
+}
+
+html.km-drawer-pushed #km-floating-hud.km-hud {
+  max-width: calc(100vw - 450px);
+}
+
+.km-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: transparent;
+  display: block;
+  box-sizing: border-box;
+  outline: none;
+  opacity: 1;
+  transition: display 0.22s ease-out, opacity 0.22s ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.km-overlay-backdrop:focus-visible .km-overlay-shell {
+  outline: 2px solid #ff7a5c;
+  outline-offset: 2px;
+}
+
+.km-overlay-backdrop[data-drawer-mode="float"] {
+  pointer-events: auto;
+  background: rgba(8, 7, 13, 0.44);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  .km-overlay-backdrop {
+    opacity: 0;
+  }
+}
+
+.km-overlay-backdrop.is-hidden {
+  display: none;
+  opacity: 0;
+}
+
+.km-overlay-shell {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: min(398px, calc(100vw - 34px));
+  height: calc(100vh - 20px);
+  pointer-events: auto;
+  border-radius: 24px;
+  border: 1px solid rgba(244, 236, 232, 0.20);
+  background: #0d0c14;
+  box-shadow:
+    -12px 8px 42px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: visible;
+  translate: 0 0;
+  transition: translate 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease-out;
+}
+
+@starting-style {
+  .km-overlay-shell {
+    translate: 24px 0;
+    opacity: 0;
+  }
+}
+
+.km-overlay-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 23px;
+  display: block;
+  background: #0d0c14;
+}
+
+.km-drawer-mode-btn {
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 19, 28, 0.96);
+  color: #e4dff0;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: -4px 6px 16px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  z-index: 2;
+}
+
+.km-drawer-mode-btn:hover {
+  border-color: rgba(255, 77, 46, 0.7);
+  color: #ff6b4a;
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 760px) {
+  html.km-drawer-pushed {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html.km-drawer-pushed #km-floating-hud.km-hud {
+    right: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  #km-floating-hud.km-hud,
+  #km-update-toast.km-update-toast,
+  .km-update-toast__card,
+  .km-overlay-backdrop,
+  .km-overlay-shell {
+    translate: none !important;
+    transition-duration: 0.08s !important;
+  }
+  .km-update-toast__progress { --km-toast-progress-dur: 8s; }
+  @starting-style {
+    #km-floating-hud.km-hud,
+    #km-update-toast.km-update-toast,
+    .km-overlay-shell {
+      translate: none;
+    }
+  }
+}

@@ -1,0 +1,290 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+/* Kyara Manager Extension — Native Desktop Showcase Card (10/10 Kyara Nocturne) */
+.desktop-promo-card {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.desktop-promo-card:hover {
+  border-color: var(--line2);
+  background: var(--panel2);
+}
+
+.desktop-promo-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desktop-promo-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.desktop-promo-card__icon {
+  color: var(--acc2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.desktop-promo-card__name {
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.desktop-promo-card__os {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--mut);
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.desktop-promo-card__close {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--mut);
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.desktop-promo-card__close:hover {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.desktop-promo-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.desktop-promo-card__title {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.3;
+}
+
+.desktop-promo-card__desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--mut);
+  line-height: 1.38;
+}
+
+/* Inset Desktop Runtime Preview */
+.desktop-promo-preview {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desktop-promo-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desktop-promo-preview__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.desktop-promo-preview__dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line3);
+}
+
+.desktop-promo-preview__caption {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+
+.desktop-promo-preview__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.desktop-promo-preview__accounts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.desktop-promo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--fg2);
+  white-space: nowrap;
+}
+
+.desktop-promo-chip i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.desktop-promo-preview__meta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ok);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Action Footer */
+.desktop-promo-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-promo-cta {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--acc);
+  background: var(--acc);
+  color: #0e0d12;
+  font-family: var(--body);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.desktop-promo-cta:hover {
+  background: var(--acc2);
+  border-color: var(--acc2);
+}
+
+.desktop-promo-export {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line2);
+  background: var(--raise);
+  color: var(--fg2);
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.desktop-promo-export:hover {
+  color: var(--fg);
+  border-color: var(--line3);
+}
+
+.desktop-promo-export.is-copied {
+  border-color: rgba(63, 191, 127, 0.5);
+  color: #84dfb1;
+  background: rgba(63, 191, 127, 0.12);
+}
+
+/* Minimized quiet bar when user dismisses the card */
+.desktop-promo-mini {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--fg2);
+}
+
+.desktop-promo-mini__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.desktop-promo-mini__icon {
+  color: var(--acc2);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.desktop-promo-mini__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-promo-mini__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}

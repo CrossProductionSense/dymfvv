@@ -1,0 +1,120 @@
+/* Kyara Manager — Side Panel 10/10 Kyara Nocturne Design System */
+:root {
+  color-scheme: dark;
+  --bg: #0d0c14;
+  --bg2: #090910;
+  --panel: rgba(19, 18, 28, 0.90);
+  --panel-solid: #13121c;
+  --panel2: #191826;
+  --raise: rgba(255, 255, 255, 0.055);
+  --line: rgba(244, 236, 232, 0.12);
+  --line2: rgba(244, 236, 232, 0.20);
+  --line3: rgba(244, 236, 232, 0.28);
+  --fg: #f5f3f0;
+  --fg2: #b5b0be;
+  --fg3: #dedae6;
+  --mut: #938ea0;
+  --dim: #736d7f;
+  --acc: #ff5b3d;
+  --acc-solid: #c93218;
+  --acc2: #ff7a66;
+  --acc-soft: rgba(255, 77, 46, 0.15);
+  --cyan: #4dd6ff;
+  --gold: #f5c518;
+  --gold-soft: rgba(245, 197, 24, 0.15);
+  --ok: #3fbf7f;
+  --ok-soft: rgba(63, 191, 127, 0.14);
+  --warn: #ffb347;
+  --danger: #ff5c5c;
+  --purple: #b072ff;
+  --tier-fast: #22d3ee;
+  --tier-normal: #a78bfa;
+  --tier-patient: #fbbf24;
+
+  /* Official Kyara rarity palette */
+  --rarity-C: #b5b1bb;
+  --rarity-U: #3fbf7f;
+  --rarity-R: #4d9bff;
+  --rarity-E: #b072ff;
+  --rarity-L: #f5c518;
+  --rarity-M: #ff4d2e;
+
+  --disp: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --spring-snappy: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --scrollbar-thumb: rgba(244, 236, 232, 0.16);
+  --scrollbar-track: transparent;
+
+  /* Baseline scrollbar styling (modern-web-guidance: customize-scrollbar-color-and-thickness) */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.42;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom Scrollbars (modern-web-guidance: customize-scrollbar-color-and-thickness) */
+.app-main,
+.app-header,
+.table-wrapper,
+.journal-list,
+.renaissance-panel,
+.batch-preview-list,
+.best-pulls-grid {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .app-main::-webkit-scrollbar,
+  .table-wrapper::-webkit-scrollbar,
+  .journal-list::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .app-main::-webkit-scrollbar-track,
+  .table-wrapper::-webkit-scrollbar-track,
+  .journal-list::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .app-main::-webkit-scrollbar-thumb,
+  .table-wrapper::-webkit-scrollbar-thumb,
+  .journal-list::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
